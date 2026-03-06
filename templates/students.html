@@ -1,0 +1,34 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="page-center">
+
+    <h1 class="page-title">Registered Students</h1>
+
+    <div class="student-grid">
+
+        {% for s in students %}
+
+        <div class="student-card">
+
+            <img src="{{ url_for('images', filename=s.image) }}" class="student-photo">
+
+            <h2 class="student-name">{{ s.name }}</h2>
+            <p class="student-roll">Roll: {{ s.roll }}</p>
+            <p class="student-dept">{{ s.dept }}</p>
+
+            <a href="/student/{{ s.roll }}" class="view-btn">
+                View Profile
+            </a>
+
+        </div>
+
+        {% else %}
+            <p>No students registered yet.</p>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Face Attendance</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="topbar">Face Attendance</div>
+  <div class="container">
+    {% block content %}{% endblock %}
+  </div>
+  <div class="footer">© {{ 2025 }} Face Attendance</div>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

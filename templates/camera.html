@@ -1,0 +1,63 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h1 class="page-title">Take Attendance</h1>
+
+<div class="card">
+  <form id="startForm" onsubmit="return startAttendance(event)">
+    <div class="form-group">
+      <label>Select Subject</label>
+      <select id="subject" required>
+        <option value="">-- Select Subject --</option>
+        <option value="SEPM">SEPM</option>
+        <option value="CN">CN</option>
+        <option value="TOC">TOC</option>
+        <option value="AI">AI</option>
+        <option value="RM">RM</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Select Slot / Timing</label>
+      <select id="slot" required>
+        <option value="">-- Select Slot --</option>
+        <option>08:00-10:00</option>
+        <option>10:00-11:00</option>
+        <option>11:00-01:00</option>
+        <option>02:00-04:00</option>
+      </select>
+    </div>
+
+    <button class="btn-submit" type="submit">Start Attendance</button>
+    <button class="btn-stop" type="button" onclick="stopAttendance()">Stop Attendance</button>
+
+    <p style="margin-top:15px;">Status: <span id="status">not started</span></p>
+  </form>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function startAttendance(e) {
+  e.preventDefault();
+  const subject = document.getElementById("subject").value;
+  const slot = document.getElementById("slot").value;
+
+  const res = await fetch("/start-attendance", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ subject, slot })
+  });
+
+  const data = await res.json();
+  document.getElementById("status").innerText = data.status || data.message || 'unknown';
+}
+
+async function stopAttendance() {
+  const res = await fetch("/stop-attendance", { method: "POST" });
+  const data = await res.json();
+  document.getElementById("status").innerText = data.status || 'unknown';
+}
+</script>
+{% endblock %}

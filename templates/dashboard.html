@@ -1,0 +1,75 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h1 class="page-title">Face Attendance Dashboard</h1>
+
+<!-- Summary Cards -->
+<div class="card" style="text-align:center;">
+  <p><strong>Total Subjects:</strong> {{ subjects }}</p>
+  <p><strong>Total Attendance:</strong> {{ attendance }}</p>
+</div>
+
+<!-- Quick Actions -->
+<div class="quick-actions">
+  <a href="/manage-subjects" class="btn-submit">Register Subject</a>
+  <a href="/register" class="btn-submit">Register Face</a>
+  <a href="/verify-image" class="btn-submit">Verify Image</a>
+  <a href="/view-attendance" class="btn-submit">View Attendance</a>
+</div>
+
+<!-- Recent Attendance Table -->
+<h2 style="margin-top:40px; text-align:center;">Recent Attendance</h2>
+<table class="table" style="width:100%; max-width:800px; margin:20px auto; border-collapse:collapse;">
+  <thead>
+    <tr style="background:#eee;">
+      <th style="padding:10px; border:1px solid #ccc;">Name</th>
+      <th style="padding:10px; border:1px solid #ccc;">Date</th>
+      <th style="padding:10px; border:1px solid #ccc;">Time</th>
+      <th style="padding:10px; border:1px solid #ccc;">Subject</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in recent %}
+    <tr>
+      <td style="padding:10px; border:1px solid #ccc;">{{ r.Name }}</td>
+      <td style="padding:10px; border:1px solid #ccc;">{{ r.Date }}</td>
+      <td style="padding:10px; border:1px solid #ccc;">{{ r.Time }}</td>
+      <td style="padding:10px; border:1px solid #ccc;">{{ r.Subject }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4" style="text-align:center;">No attendance records found</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<!-- Attendance Chart -->
+<div style="max-width:600px; margin:40px auto;">
+  <canvas id="attendanceChart"></canvas>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const ctx = document.getElementById('attendanceChart');
+new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels: ['SEPM', 'CN', 'TOC', 'AI', 'RM'],
+    datasets: [{
+      label: 'Attendance Count',
+      data: [2, 1, 1, 1, 1], // Example static data
+      backgroundColor: ['#1155CC', '#0A3D91', '#007bff', '#3399ff', '#66ccff']
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { display: false },
+      title: { display: true, text: 'Attendance Analytics' }
+    }
+  }
+});
+</script>
+{% endblock %}

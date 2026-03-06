@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h1 class="page-title">Register Face</h1>
+
+<div class="card">
+  <form action="/add-student" method="POST" enctype="multipart/form-data">
+    <div class="form-group">
+      <label>Name</label>
+      <input type="text" name="name" required>
+    </div>
+
+    <div class="form-group">
+      <label>Roll</label>
+      <input type="text" name="roll" required>
+    </div>
+
+    <div class="form-group">
+      <label>Department</label>
+      <input type="text" name="department" placeholder="e.g., CSE">
+    </div>
+
+    <div class="form-group">
+      <label>Face Image</label>
+      <input type="file" name="image" accept="image/*" required>
+    </div>
+
+    <button class="btn-submit" type="submit">Register</button>
+  </form>
+</div>
+
+{% endblock %}

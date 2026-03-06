@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<!-- saved from url=(0022)http://127.0.0.1:5000/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <title>Face Attendance</title>
+  <link rel="stylesheet" href="./Face Attendance_files/style.css">
+</head>
+<body>
+  <div class="topbar">Face Attendance</div>
+  <div class="container">
+    
+
+<h1 class="page-title">Face Attendance Dashboard</h1>
+
+<div class="card" style="text-align:center;">
+  <p><strong>Total Subjects:</strong> 5</p>
+  <p><strong>Total Students:</strong> 1</p>
+  <p><strong>Total Attendance:</strong> 1</p>
+</div>
+
+<div class="quick-actions">
+  <a href="http://127.0.0.1:5000/subjects" class="btn-submit">Register Subject</a>
+  <a href="http://127.0.0.1:5000/register" class="btn-submit">Register Face</a>
+  <a href="http://127.0.0.1:5000/camera" class="btn-submit">Take Attendance</a>
+  <a href="http://127.0.0.1:5000/attendance" class="btn-submit">View Attendance</a>
+  <a href="http://127.0.0.1:5000/download-attendance" class="btn-submit">Download CSV</a>
+</div>
+
+<h2 style="margin-top:40px; text-align:center;">Recent Attendance</h2>
+<table class="table" style="width:100%; max-width:800px; margin:20px auto; border-collapse:collapse;">
+  <thead>
+    <tr style="background:#eee;">
+      <th style="padding:10px; border:1px solid #ccc;">Name</th>
+      <th style="padding:10px; border:1px solid #ccc;">Date</th>
+      <th style="padding:10px; border:1px solid #ccc;">Time</th>
+      <th style="padding:10px; border:1px solid #ccc;">Subject</th>
+      <th style="padding:10px; border:1px solid #ccc;">Slot</th>
+    </tr>
+  </thead>
+  <tbody>
+    
+    <tr>
+      <td style="padding:10px; border:1px solid #ccc;">Bhavani</td>
+      <td style="padding:10px; border:1px solid #ccc;">2025-11-21</td>
+      <td style="padding:10px; border:1px solid #ccc;">20:25:32</td>
+      <td style="padding:10px; border:1px solid #ccc;">SEPM</td>
+      <td style="padding:10px; border:1px solid #ccc;">08:00-10:00</td>
+    </tr>
+    
+  </tbody>
+</table>
+
+<div style="max-width:600px; margin:40px auto;">
+  <canvas id="attendanceChart"></canvas>
+</div>
+
+
+  </div>
+  <div class="footer">© 2025 Face Attendance</div>
+  
+<script src="./Face Attendance_files/chart.js.download"></script>
+<script>
+chart_labels = json.dumps(list(subject_counts.keys()))
+chart_values = json.dumps(list(subject_counts.values()))
+const ctx = document.getElementById('attendanceChart');
+new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels: labels.length ? labels : ['SEPM','CN','TOC','AI','RM'],
+    datasets: [{
+      label: 'Attendance Count',
+      data: values.length ? values : [0,0,0,0,0],
+      backgroundColor: ['#1155CC', '#0A3D91', '#007bff', '#3399ff', '#66ccff']
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { display: false },
+      title: { display: true, text: 'Attendance Analytics' }
+    }
+  }
+});
+</script>
+
+
+</body></html>
